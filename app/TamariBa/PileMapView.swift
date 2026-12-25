@@ -55,13 +55,15 @@ private struct PileHeadline: View {
     }
 
     private var lead: String? {
-        guard let pile, overlay.top.contains(pile) else { return nil }
+        guard let pile else { return nil }
+        // 選び直しても行数を変えず、下の図を動かさない。
+        guard overlay.top.contains(pile) else { return "選んだ場所" }
         return overlay.top.count == 1 ? "いちばんたまるのは" : "いちばんたまる場所の1つ"
     }
 
     private var title: String {
         if let pile { return pile.spot.name }
-        return overlay.nightCount == 0 ? "まだ、夜の記録がない" : "どこにも、たまっていない"
+        return overlay.nightCount == 0 ? "まだ、夜の記録がない" : "どこにも残っていない"
     }
 
     private var note: String {
