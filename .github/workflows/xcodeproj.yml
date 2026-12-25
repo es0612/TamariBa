@@ -4,6 +4,7 @@
 # このワークフローが push したコミットでは、ワークフローは動かない（GITHUB_TOKEN の push は次の run を起こさない）。
 # 非公開リポでは macOS ランナーが有料枠を使う（1 回 5〜10 分 ×10 倍）。PR ごとには動かさない。
 name: xcodeproj
+# 確認2
 
 on:
   push:
