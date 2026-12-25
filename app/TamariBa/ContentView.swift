@@ -2,9 +2,7 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        Text("たまり場")
-            .font(.largeTitle)
-            .padding()
+        PileMapView(room: .sample, nights: .sample)
     }
 }
 
