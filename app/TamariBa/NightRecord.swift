@@ -27,12 +27,6 @@ extension ModelContext {
         } else {
             insert(NightRecord(day: day, marks: marks))
         }
-        do {
-            try save()
-        } catch {
-            // 保存できていないのに、記録したように見せない。
-            rollback()
-            throw error
-        }
+        try saveOrRollback()
     }
 }

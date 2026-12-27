@@ -7,6 +7,6 @@ struct TamariBaApp: App {
         WindowGroup {
             ContentView()
         }
-        .modelContainer(for: NightRecord.self)
+        .modelContainer(for: [NightRecord.self, RoomRecord.self])
     }
 }

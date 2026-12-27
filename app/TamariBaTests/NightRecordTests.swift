@@ -41,4 +41,18 @@ struct NightRecordTests {
             Night(day: day, marks: [toy, paper]), Night(day: next, marks: []),
         ])
     }
+
+    @Test func 部屋の図は1つだけ残り夜の記録は変わらない() throws {
+        let container = try ModelContainer(
+            for: NightRecord.self, RoomRecord.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true)
+        )
+        let context = container.mainContext
+        try context.record([toy], on: day)
+        try context.saveRoom(Room.template.furniture)
+        var plan = RoomPlan(furniture: Room.template.furniture)
+        plan.turn("table")
+        try context.saveRoom(plan.finished)
+        #expect(try context.fetch(FetchDescriptor<RoomRecord>()).map(\.furniture) == [plan.finished])
+        #expect(try nights(in: context) == [Night(day: day, marks: [toy])])
+    }
 }
