@@ -201,10 +201,11 @@ private struct FurnitureControls: View {
 
     @ViewBuilder
     private var buttons: some View {
-        button("名前を変える", systemImage: "pencil") {
+        button("名前", systemImage: "pencil") {
             name = item.name
             isRenaming = true
         }
+        .accessibilityLabel("名前を変える")
         if item.kind != .entrance {
             button("回す", systemImage: "rotate.right") { plan.turn(item.id) }
         }

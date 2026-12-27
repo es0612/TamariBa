@@ -12,7 +12,7 @@ struct WelcomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                Text("いつも物がたまる場所を、見つける")
+                Text("物がたまる場所を見つける")
                     .font(.system(.title, design: .rounded).bold())
                     .accessibilityAddTraits(.isHeader)
                 Text("寝る前に、床に残った物の場所へ印をつける。何晩か重ねると、同じ場所が見えてくる。")
