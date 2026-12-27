@@ -39,6 +39,13 @@ struct NightDay: Hashable, Comparable, Sendable {
         "\(month)月\(day)日の夜"
     }
 
+    var next: NightDay {
+        let calendar = Calendar(identifier: .gregorian)
+        let date = calendar.date(from: DateComponents(year: year, month: month, day: day + 1, hour: 12)) ?? .distantPast
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return NightDay(year: parts.year ?? year, month: parts.month ?? month, day: parts.day ?? day)
+    }
+
     static func < (lhs: NightDay, rhs: NightDay) -> Bool {
         (lhs.year, lhs.month, lhs.day) < (rhs.year, rhs.month, rhs.day)
     }

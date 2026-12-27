@@ -4,12 +4,29 @@ import SwiftUI
 struct PileMapView: View {
     private let room: Room
     private let overlay: NightOverlay
+    private let keptFixes: [Spot.ID: Fix]
+    private let hasTrial: Bool
     private let onEditRoom: () -> Void
+    private let onChange: (Spot) -> Void
+    private let onShowTrial: () -> Void
     @State private var selectedID: Spot.ID?
 
-    init(room: Room, nights: [Night], selectedID: Spot.ID? = nil, onEditRoom: @escaping () -> Void = {}) {
+    init(
+        room: Room,
+        nights: [Night],
+        selectedID: Spot.ID? = nil,
+        keptFixes: [Spot.ID: Fix] = [:],
+        hasTrial: Bool = false,
+        onEditRoom: @escaping () -> Void = {},
+        onChange: @escaping (Spot) -> Void = { _ in },
+        onShowTrial: @escaping () -> Void = {}
+    ) {
         self.room = room
+        self.keptFixes = keptFixes
+        self.hasTrial = hasTrial
         self.onEditRoom = onEditRoom
+        self.onChange = onChange
+        self.onShowTrial = onShowTrial
         overlay = NightOverlay(room: room, nights: nights)
         _selectedID = State(initialValue: selectedID)
     }
@@ -25,12 +42,20 @@ struct PileMapView: View {
                 PileHeadline(overlay: overlay, pile: selected, onEditRoom: onEditRoom)
                 PileMap(room: room, overlay: overlay, selected: selected) { selectedID = $0 }
                 if let selected {
-                    PileDetail(pile: selected)
+                    PileDetail(pile: selected, keptFix: keptFixes[selected.id])
                 }
             }
             .padding(16)
         }
         .scrollBounceBehavior(.basedOnSize)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            // ためせるのは1つだけなので、途中なら新しく始めさせない。
+            if hasTrial {
+                BottomActions(primary: "ためしている置き方を見る", onPrimary: onShowTrial)
+            } else if let selected {
+                BottomActions(primary: "ここの置き方を1つ変える") { onChange(selected.spot) }
+            }
+        }
         .foregroundStyle(Color.ink)
         .background(Color.ground, ignoresSafeAreaEdges: .all)
     }
@@ -131,6 +156,7 @@ private struct PilePin: View {
 /// 選んだ場所の、夜ごとの並び。
 private struct PileDetail: View {
     let pile: NightOverlay.Pile
+    let keptFix: Fix?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -145,7 +171,11 @@ private struct PileDetail: View {
                     order
                 }
             }
-            strip
+            NightStrip(nights: pile.nights)
+            if let keptFix {
+                Text("残した置き方: \(keptFix.label)")
+                    .font(.system(.subheadline, design: .rounded))
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -164,25 +194,6 @@ private struct PileDetail: View {
         Text("左が古い夜")
             .font(.system(.subheadline, design: .rounded))
             .accessibilityHidden(true)
-    }
-
-    private var strip: some View {
-        HStack(spacing: 6) {
-            ForEach(0..<NightOverlay.window, id: \.self) { index in
-                let shape = RoundedRectangle(cornerRadius: 7)
-                Group {
-                    if index >= pile.nights.count {
-                        shape.strokeBorder(Color.ink.opacity(0.5), style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
-                    } else {
-                        shape.fill(pile.nights[index] ? Color.pile : .clearNight)
-                    }
-                }
-                .frame(height: 30)
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("古い夜から順に")
-        .accessibilityValue(pile.nights.map { $0 ? "残った" : "なし" }.joined(separator: "、"))
     }
 }
 

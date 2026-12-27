@@ -27,7 +27,7 @@ struct WelcomeView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            FloorActions(
+            BottomActions(
                 primary: "自分の部屋に近づける", onPrimary: { isEditing = true },
                 secondary: "このまま始める", onSecondary: start
             )
