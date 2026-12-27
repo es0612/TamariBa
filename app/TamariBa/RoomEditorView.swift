@@ -4,6 +4,7 @@ import SwiftUI
 /// 家具を動かして、部屋の図を自分の部屋に近づける画面。
 struct RoomEditorView: View {
     let hasNights: Bool
+    let hasTrial: Bool
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var modelContext
@@ -14,8 +15,9 @@ struct RoomEditorView: View {
 
     private let original: RoomPlan
 
-    init(furniture: [Furniture], hasNights: Bool, selectedID: Furniture.ID? = nil) {
+    init(furniture: [Furniture], hasNights: Bool, hasTrial: Bool = false, selectedID: Furniture.ID? = nil) {
         self.hasNights = hasNights
+        self.hasTrial = hasTrial
         original = RoomPlan(furniture: furniture)
         _plan = State(initialValue: original)
         _selectedID = State(initialValue: selectedID)
@@ -38,6 +40,10 @@ struct RoomEditorView: View {
                         AddFurnitureMenu { selectedID = plan.add($0) }
                         if hasNights {
                             Text("前の夜の印は、置いた位置のまま残る。場所の名前と晩の数は、直した図で数え直す。")
+                                .font(.system(.subheadline, design: .rounded))
+                        }
+                        if hasTrial {
+                            Text("ためしている場所は、答えが出るまで、始めたときの図のまま数える。")
                                 .font(.system(.subheadline, design: .rounded))
                         }
                     }

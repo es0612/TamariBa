@@ -16,7 +16,7 @@ struct NightOverlay: Equatable, Sendable {
         var id: Spot.ID { spot.id }
 
         /// 物が残った晩の数。印の数ではない。
-        var count: Int { nights.count(where: { $0 }) }
+        var count: Int { nights.leftCount }
     }
 
     /// 重ねた晩の数。記録が少ないうちは `window` より小さい。

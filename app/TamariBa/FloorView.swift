@@ -89,7 +89,7 @@ struct FloorDraftView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            FloorActions(primary: "この床を記録する", onPrimary: onRecord, secondary: "直すのをやめる", onSecondary: onCancel)
+            BottomActions(primary: "この床を記録する", onPrimary: onRecord, secondary: "直すのをやめる", onSecondary: onCancel)
         }
         .foregroundStyle(Color.ink)
         .background(Color.ground, ignoresSafeAreaEdges: .all)
@@ -151,7 +151,7 @@ struct FloorRecordedView: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            FloorActions(primary: "たまり場を見る", onPrimary: onShowPiles, secondary: "記録を直す", onSecondary: onRevise)
+            BottomActions(primary: "たまり場を見る", onPrimary: onShowPiles, secondary: "記録を直す", onSecondary: onRevise)
         }
         .foregroundStyle(Color.ink)
         .background(Color.ground, ignoresSafeAreaEdges: .all)
@@ -213,39 +213,6 @@ private struct ItemKindPicker: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityLabel("残っている物")
-    }
-}
-
-/// 画面の下に、いつも見えているボタン。
-struct FloorActions: View {
-    let primary: String
-    let onPrimary: () -> Void
-    let secondary: String
-    let onSecondary: (() -> Void)?
-
-    var body: some View {
-        VStack(spacing: 4) {
-            Button(action: onPrimary) {
-                Text(primary)
-                    .foregroundStyle(.white)
-                    .frame(maxWidth: .infinity, minHeight: 52)
-                    .background(Color.action, in: .rect(cornerRadius: 14))
-                    .contentShape(.rect)
-            }
-            if let onSecondary {
-                Button(action: onSecondary) {
-                    Text(secondary)
-                        .foregroundStyle(Color.controlAccent)
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .contentShape(.rect)
-                }
-            }
-        }
-        .buttonStyle(.plain)
-        .font(.system(.headline, design: .rounded))
-        .padding(.horizontal, 16)
-        .padding(.vertical, 8)
-        .background(Color.ground)
     }
 }
 
