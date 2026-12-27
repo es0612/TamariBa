@@ -4,10 +4,12 @@ import SwiftUI
 struct PileMapView: View {
     private let room: Room
     private let overlay: NightOverlay
+    private let onEditRoom: () -> Void
     @State private var selectedID: Spot.ID?
 
-    init(room: Room, nights: [Night], selectedID: Spot.ID? = nil) {
+    init(room: Room, nights: [Night], selectedID: Spot.ID? = nil, onEditRoom: @escaping () -> Void = {}) {
         self.room = room
+        self.onEditRoom = onEditRoom
         overlay = NightOverlay(room: room, nights: nights)
         _selectedID = State(initialValue: selectedID)
     }
@@ -20,7 +22,7 @@ struct PileMapView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                PileHeadline(overlay: overlay, pile: selected)
+                PileHeadline(overlay: overlay, pile: selected, onEditRoom: onEditRoom)
                 PileMap(room: room, overlay: overlay, selected: selected) { selectedID = $0 }
                 if let selected {
                     PileDetail(pile: selected)
@@ -38,20 +40,10 @@ struct PileMapView: View {
 private struct PileHeadline: View {
     let overlay: NightOverlay
     let pile: NightOverlay.Pile?
+    let onEditRoom: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            if let lead {
-                Text(lead)
-                    .font(.system(.headline, design: .rounded))
-            }
-            Text(title)
-                .font(.system(.largeTitle, design: .rounded).bold())
-            Text(note)
-                .font(.system(.subheadline, design: .rounded))
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+        ScreenHeadline(lead: lead, title: title, titleStyle: .largeTitle, note: note, onEditRoom: onEditRoom)
     }
 
     private var lead: String? {
@@ -196,14 +188,14 @@ private struct PileDetail: View {
 
 #if DEBUG
 #Preview("13晩") {
-    PileMapView(room: .sample, nights: .sample)
+    PileMapView(room: .template, nights: .sample)
 }
 
 #Preview("3晩") {
-    PileMapView(room: .sample, nights: Array([Night].sample.prefix(3)))
+    PileMapView(room: .template, nights: Array([Night].sample.prefix(3)))
 }
 
 #Preview("記録なし") {
-    PileMapView(room: .sample, nights: [])
+    PileMapView(room: .template, nights: [])
 }
 #endif

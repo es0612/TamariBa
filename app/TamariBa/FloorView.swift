@@ -5,6 +5,7 @@ import SwiftUI
 struct FloorView: View {
     let room: Room
     let nights: [Night]
+    let onEditRoom: () -> Void
     let onShowPiles: () -> Void
 
     @Environment(\.modelContext) private var modelContext
@@ -21,13 +22,16 @@ struct FloorView: View {
     var body: some View {
         Group {
             if let recorded, !isRevising {
-                FloorRecordedView(room: room, night: recorded, onShowPiles: onShowPiles) {
+                FloorRecordedView(
+                    room: room, night: recorded, onEditRoom: onEditRoom, onShowPiles: onShowPiles
+                ) {
                     draft = NightDraft(marks: recorded.marks)
                     isRevising = true
                 }
             } else {
                 FloorDraftView(
                     room: room, day: day, draft: $draft,
+                    onEditRoom: onEditRoom,
                     onRecord: record,
                     onCancel: isRevising ? startOver : nil
                 )
@@ -67,6 +71,7 @@ struct FloorDraftView: View {
     let room: Room
     let day: NightDay
     @Binding var draft: NightDraft
+    let onEditRoom: () -> Void
     let onRecord: () -> Void
     /// 記録を直しているときだけある。
     let onCancel: (() -> Void)?
@@ -76,7 +81,7 @@ struct FloorDraftView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                FloorHeadline(lead: day.label, title: "床に残っている所をさわる", note: note)
+                ScreenHeadline(lead: day.label, title: "床に残っている所をさわる", note: note, onEditRoom: onEditRoom)
                 floor
                 ItemKindPicker(selection: $kind)
             }
@@ -127,16 +132,18 @@ struct FloorDraftView: View {
 struct FloorRecordedView: View {
     let room: Room
     let night: Night
+    let onEditRoom: () -> Void
     let onShowPiles: () -> Void
     let onRevise: () -> Void
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                FloorHeadline(
+                ScreenHeadline(
                     lead: night.day.label,
                     title: night.summary(in: room),
-                    note: "記録した。片付けは、しても、しなくてもいい。"
+                    note: "記録した。片付けは、しても、しなくてもいい。",
+                    onEditRoom: onEditRoom
                 )
                 MarkedRoom(room: room, marks: night.marks)
             }
@@ -148,25 +155,6 @@ struct FloorRecordedView: View {
         }
         .foregroundStyle(Color.ink)
         .background(Color.ground, ignoresSafeAreaEdges: .all)
-    }
-}
-
-private struct FloorHeadline: View {
-    let lead: String
-    let title: String
-    let note: String
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(lead)
-                .font(.system(.headline, design: .rounded))
-            Text(title)
-                .font(.system(.title, design: .rounded).bold())
-            Text(note)
-                .font(.system(.subheadline, design: .rounded))
-        }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -229,7 +217,7 @@ private struct ItemKindPicker: View {
 }
 
 /// 画面の下に、いつも見えているボタン。
-private struct FloorActions: View {
+struct FloorActions: View {
     let primary: String
     let onPrimary: () -> Void
     let secondary: String
@@ -265,11 +253,12 @@ private struct FloorActions: View {
 #Preview("つけている途中") {
     @Previewable @State var draft = NightDraft()
     FloorDraftView(
-        room: .sample, day: NightDay(year: 2026, month: 12, day: 27), draft: $draft, onRecord: {}, onCancel: nil
+        room: .template, day: NightDay(year: 2026, month: 12, day: 27), draft: $draft,
+        onEditRoom: {}, onRecord: {}, onCancel: nil
     )
 }
 
 #Preview("記録したあと") {
-    FloorRecordedView(room: .sample, night: [Night].sample[0], onShowPiles: {}, onRevise: {})
+    FloorRecordedView(room: .template, night: [Night].sample[0], onEditRoom: {}, onShowPiles: {}, onRevise: {})
 }
 #endif

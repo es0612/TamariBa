@@ -101,7 +101,7 @@ struct NightOverlayTests {
     // MARK: 仮のデータ
 
     @Test func 仮の記録ではソファの前が6晩で1番になる() {
-        let overlay = NightOverlay(room: .sample, nights: .sample)
+        let overlay = NightOverlay(room: .template, nights: .sample)
         #expect(overlay.top.map(\.spot.name) == ["ソファの前"])
         #expect(overlay.top.first?.count == 6)
         #expect(overlay.piles.count == 7)

@@ -4,13 +4,12 @@ import SwiftUI
 struct RoomCanvas: View {
     let room: Room
 
-    private static let wall = 10.0
-
     var body: some View {
         Canvas { context, size in
             context.scaleBy(x: size.width / room.width, y: size.height / room.height)
             drawFloor(in: context)
-            for item in room.furniture {
+            // 敷く物を先に描き、ほかの家具を上に重ねる。
+            for item in room.furniture.filter(\.kind.isUnderlay) + room.furniture.filter({ !$0.kind.isUnderlay }) {
                 draw(item, in: context)
             }
         }
@@ -21,7 +20,7 @@ struct RoomCanvas: View {
 
     private func drawFloor(in context: GraphicsContext) {
         let bounds = CGRect(x: 0, y: 0, width: room.width, height: room.height)
-        let floor = bounds.insetBy(dx: Self.wall, dy: Self.wall)
+        let floor = bounds.insetBy(dx: Room.wall, dy: Room.wall)
         context.fill(Path(bounds), with: .color(.wall))
         context.fill(Path(floor), with: .color(.floor))
 
@@ -38,23 +37,26 @@ struct RoomCanvas: View {
     }
 
     private func draw(_ item: Furniture, in context: GraphicsContext) {
-        let frame = CGRect(x: item.x, y: item.y, width: item.width, height: item.height)
+        var turned = context
+        turned.translateBy(x: item.center.x, y: item.center.y)
+        turned.rotate(by: .degrees(item.facing.degrees))
+        drawBody(of: item.kind, in: turned)
+        // 名前は、家具を回しても読める向きのまま描く。
+        drawName(of: item, in: context)
+    }
+
+    /// 下を向いた家具を、原点を中心に描く。
+    private func drawBody(of kind: Furniture.Kind, in context: GraphicsContext) {
+        let size = kind.size
+        let frame = CGRect(x: -size.width / 2, y: -size.height / 2, width: size.width, height: size.height)
 
         func fill(_ rect: CGRect, _ color: Color, radius: Double = 0) {
             context.fill(Path(roundedRect: rect, cornerRadius: radius), with: .color(color))
         }
-        func label(at point: CGPoint, _ color: Color = .woodInk) {
-            guard !item.name.isEmpty else { return }
-            context.draw(
-                Text(item.name).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(color),
-                at: point
-            )
-        }
 
-        switch item.kind {
+        switch kind {
         case .entrance:
             fill(frame, .floor)
-            label(at: CGPoint(x: frame.midX, y: frame.minY - 7))
         case .rug:
             fill(frame, .rug, radius: 8)
             context.stroke(
@@ -64,17 +66,15 @@ struct RoomCanvas: View {
         case .television:
             fill(frame, .darkWood, radius: 2)
             fill(CGRect(x: frame.minX + 16, y: frame.minY + 1, width: frame.width - 32, height: 5), .screen)
-            label(at: CGPoint(x: frame.midX, y: frame.maxY - 7), .white)
         case .lowTable:
             fill(frame, .tableEdge, radius: 6)
             fill(frame.divided(atDistance: 5, from: .maxYEdge).remainder, .tableTop, radius: 6)
         case .sofa:
             fill(frame, .sofa, radius: 9)
-            let seat = frame.divided(atDistance: 13, from: .maxYEdge).remainder.insetBy(dx: 10, dy: 0)
+            let seat = frame.divided(atDistance: 13, from: .minYEdge).remainder.insetBy(dx: 10, dy: 0)
             let halves = seat.divided(atDistance: seat.width / 2, from: .minXEdge)
             fill(halves.slice.insetBy(dx: 1, dy: 0), .cushion, radius: 5)
             fill(halves.remainder.insetBy(dx: 1, dy: 0), .cushion, radius: 5)
-            label(at: CGPoint(x: seat.midX, y: seat.midY), .white)
         case .diningTable:
             for x in [frame.minX + 12, frame.maxX - 36] {
                 for y in [frame.minY - 12, frame.maxY - 8] {
@@ -83,21 +83,55 @@ struct RoomCanvas: View {
             }
             fill(frame, .tableEdge, radius: 7)
             fill(frame.divided(atDistance: 6, from: .maxYEdge).remainder, .tableTop, radius: 7)
-            label(at: CGPoint(x: frame.midX, y: frame.midY - 3))
         case .shelf:
             fill(frame, .darkWood)
             let spines: [Color] = [.bookRed, .bookBlue, .bookYellow]
-            for (index, y) in stride(from: frame.minY + 3, to: frame.maxY - 10, by: 12).enumerated() {
-                fill(CGRect(x: frame.minX + 3, y: y, width: frame.width - 6, height: 10), spines[index % spines.count])
+            for (index, x) in stride(from: frame.minX + 3, to: frame.maxX - 10, by: 12).enumerated() {
+                fill(CGRect(x: x, y: frame.minY + 3, width: 10, height: frame.height - 6), spines[index % spines.count])
             }
         case .box:
             fill(frame, .box, radius: 4)
             fill(CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: 7), .boxLid, radius: 3)
-            // 壁ぎわの箱でも、名前が壁にかからないように左をそろえる。
-            context.draw(
-                Text(item.name).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(Color.woodInk),
-                at: CGPoint(x: frame.minX, y: frame.maxY + 9), anchor: .leading
+        }
+    }
+
+    /// 家具の上に収まる名前だけを描く。箱と入口は小さいので、外に出す。
+    private func drawName(of item: Furniture, in context: GraphicsContext) {
+        func resolve(_ color: Color) -> GraphicsContext.ResolvedText {
+            context.resolve(
+                Text(item.name).font(.system(size: 11, weight: .bold, design: .rounded)).foregroundStyle(color)
             )
+        }
+        let (width, height) = item.size
+        let center = CGPoint(x: item.center.x, y: item.center.y)
+
+        switch item.kind {
+        case .television, .sofa, .diningTable:
+            let text = resolve(item.kind == .diningTable ? .woodInk : .white)
+            guard text.measure(in: CGSize(width: 1_000, height: 100)).width <= width - 2 else { return }
+            // テレビは画面と、ソファは背もたれと重ならないように、正面へ寄せる。
+            let shift = item.kind == .diningTable ? 0 : 3.0
+            let direction = item.facing.direction
+            context.draw(text, at: CGPoint(x: center.x + direction.x * shift, y: center.y + direction.y * shift))
+        case .box:
+            // 壁ぎわの箱でも、名前が壁にかからないように端をそろえる。
+            let isRight = center.x > room.width / 2
+            let isLow = center.y + height / 2 + 16 > room.height - Room.wall
+            context.draw(
+                resolve(.woodInk),
+                at: CGPoint(
+                    x: center.x + (isRight ? width : -width) / 2,
+                    y: center.y + (isLow ? -1 : 1) * (height / 2 + 9)
+                ),
+                anchor: isRight ? .trailing : .leading
+            )
+        case .entrance:
+            let text = resolve(.woodInk)
+            let half = item.facing.isSideways ? text.measure(in: CGSize(width: 1_000, height: 100)).width / 2 : 5
+            let point = item.front(gap: half + 3)
+            context.draw(text, at: CGPoint(x: point.x, y: point.y))
+        case .lowTable, .shelf, .rug:
+            break
         }
     }
 }
