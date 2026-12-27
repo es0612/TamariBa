@@ -36,6 +36,20 @@
                ReferencedContainer = "container:TamariBa.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "57C2346EBB5EA32913BEBBBF"
+               BuildableName = "TamariBaUITests.xctest"
+               BlueprintName = "TamariBaUITests"
+               ReferencedContainer = "container:TamariBa.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -62,6 +76,17 @@
                BlueprintIdentifier = "F3794C210EFA49825E73031F"
                BuildableName = "TamariBaTests.xctest"
                BlueprintName = "TamariBaTests"
+               ReferencedContainer = "container:TamariBa.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "57C2346EBB5EA32913BEBBBF"
+               BuildableName = "TamariBaUITests.xctest"
+               BlueprintName = "TamariBaUITests"
                ReferencedContainer = "container:TamariBa.xcodeproj">
             </BuildableReference>
          </TestableReference>

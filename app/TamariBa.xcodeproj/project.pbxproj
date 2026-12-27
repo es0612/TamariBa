@@ -11,6 +11,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		B3463440082F8B8FF513F83D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 392F3F57A27F8A16FEDF5689 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 9B23E3053F20E83C2E0B5F1D;
+			remoteInfo = TamariBa;
+		};
 		FA45DCE6F8A3E7C1CF3690BE /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 392F3F57A27F8A16FEDF5689 /* Project object */;
@@ -24,6 +31,7 @@
 		1553EBE6A943D1D74C4CE924 /* TamariBaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TamariBaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AFA84A71A892FDDB2ED65811 /* TamariBa.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = TamariBa.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		CBCCE4B6A310A7E4FB8868CD /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D8C07C854E22EF695E0B77F1 /* TamariBaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = TamariBaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -34,6 +42,15 @@
 			explicitFolders = (
 			);
 			path = TamariBa;
+			sourceTree = "<group>";
+		};
+		720FD8C280F083E2E04FB18F /* TamariBaUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+			path = TamariBaUITests;
 			sourceTree = "<group>";
 		};
 		D9923D50AF0B0F876247497C /* TamariBaTests */ = {
@@ -53,6 +70,7 @@
 			children = (
 				AFA84A71A892FDDB2ED65811 /* TamariBa.app */,
 				1553EBE6A943D1D74C4CE924 /* TamariBaTests.xctest */,
+				D8C07C854E22EF695E0B77F1 /* TamariBaUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -71,6 +89,7 @@
 				708167DD855CC75AEAE23484 /* Resources */,
 				1540D8A08F4857C5F9D953B9 /* TamariBa */,
 				D9923D50AF0B0F876247497C /* TamariBaTests */,
+				720FD8C280F083E2E04FB18F /* TamariBaUITests */,
 				2CE4E5142E4E4B32C1557578 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -78,6 +97,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		57C2346EBB5EA32913BEBBBF /* TamariBaUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F6AC384E50155A9DE5C702D9 /* Build configuration list for PBXNativeTarget "TamariBaUITests" */;
+			buildPhases = (
+				7EEB018248B75F26C018AB57 /* Sources */,
+				B0492A5BE2270A3A33DF444C /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				2CD66A56D01093F504DA8329 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				720FD8C280F083E2E04FB18F /* TamariBaUITests */,
+			);
+			name = TamariBaUITests;
+			packageProductDependencies = (
+			);
+			productName = TamariBaUITests;
+			productReference = D8C07C854E22EF695E0B77F1 /* TamariBaUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 		9B23E3053F20E83C2E0B5F1D /* TamariBa */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 0677B44BCC975002E8E6DA3E /* Build configuration list for PBXNativeTarget "TamariBa" */;
@@ -130,6 +171,10 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					57C2346EBB5EA32913BEBBBF = {
+						DevelopmentTeam = UUD4WPFJTD;
+						TestTargetID = 9B23E3053F20E83C2E0B5F1D;
+					};
 					9B23E3053F20E83C2E0B5F1D = {
 						DevelopmentTeam = UUD4WPFJTD;
 						ProvisioningStyle = Automatic;
@@ -155,6 +200,7 @@
 			targets = (
 				9B23E3053F20E83C2E0B5F1D /* TamariBa */,
 				F3794C210EFA49825E73031F /* TamariBaTests */,
+				57C2346EBB5EA32913BEBBBF /* TamariBaUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -168,6 +214,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B0492A5BE2270A3A33DF444C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C1F7AE37DCE9AC1F240C6F9B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -178,6 +231,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		7EEB018248B75F26C018AB57 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C98702BE02751F8411F70EE0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -195,6 +255,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		2CD66A56D01093F504DA8329 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 9B23E3053F20E83C2E0B5F1D /* TamariBa */;
+			targetProxy = B3463440082F8B8FF513F83D /* PBXContainerItemProxy */;
+		};
 		462E80516159D7F4FBF08CF3 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 9B23E3053F20E83C2E0B5F1D /* TamariBa */;
@@ -325,6 +390,23 @@
 			};
 			name = Debug;
 		};
+		61B43E5EE5AEE5ED282F15E5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.asapapalab.TamariBaUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TamariBa;
+			};
+			name = Debug;
+		};
 		9655C91344DBD99CEAD02F9B /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -384,6 +466,23 @@
 			};
 			name = Release;
 		};
+		A87CD0C956499896A7B5F9BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.asapapalab.TamariBaUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = TamariBa;
+			};
+			name = Release;
+		};
 		E65D6484938B394040EC8C31 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -432,6 +531,15 @@
 			buildConfigurations = (
 				4848983490CEA3B2E433B2FD /* Debug */,
 				9655C91344DBD99CEAD02F9B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F6AC384E50155A9DE5C702D9 /* Build configuration list for PBXNativeTarget "TamariBaUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				61B43E5EE5AEE5ED282F15E5 /* Debug */,
+				A87CD0C956499896A7B5F9BB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
