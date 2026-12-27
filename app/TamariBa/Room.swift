@@ -1,7 +1,7 @@
 import Foundation
 
 /// 部屋の図の上の位置。左上が原点で、単位は部屋の図の中だけのもの。
-struct RoomPoint: Equatable, Sendable {
+struct RoomPoint: Codable, Equatable, Sendable {
     var x: Double
     var y: Double
 

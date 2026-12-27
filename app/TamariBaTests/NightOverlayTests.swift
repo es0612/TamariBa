@@ -14,7 +14,7 @@ struct NightOverlayTests {
 
     private func night(_ day: Int, _ marks: (RoomPoint, ItemKind)...) -> Night {
         Night(
-            date: Date(timeIntervalSinceReferenceDate: Double(day) * 86_400),
+            day: NightDay(year: 2026, month: 12, day: day),
             marks: marks.map { Mark(point: $0.0, kind: $0.1) }
         )
     }
