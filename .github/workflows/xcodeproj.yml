@@ -65,7 +65,7 @@ jobs:
             -scheme TamariBa \
             -destination "platform=iOS Simulator,id=$UDID" \
             -resultBundlePath "$RUNNER_TEMP/Tests.xcresult" \
-            CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E 'error:|warning:|✘|✔|Test run|TEST' | tail -n 120
+            CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E 'error:|warning:|✘|✔|Test run|TEST|DRAG|XCTAssert|    t =' | tail -n 200
           xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/Tests.xcresult" | python3 -I -c '
           import json, sys
           s = json.load(sys.stdin)
@@ -75,6 +75,7 @@ jobs:
           '
 
       - name: Commit project
+        if: always()
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
