@@ -27,8 +27,9 @@ extension Room {
     )
 }
 
+#if DEBUG
 extension [Night] {
-    /// 「今夜の床」の画面ができるまでの、仮の13晩。
+    /// プレビューとテストで使う、仮の13晩。
     static let sample: [Night] = {
         // 場所ごとに、物が残った晩を 1 で書く。左が古い夜。
         let rows: [(String, ItemKind, String)] = [
@@ -40,11 +41,9 @@ extension [Night] {
             ("shelf", .paper, "0010001001000"),
             ("toy-box", .toy, "1000100010010"),
         ]
-        let calendar = Calendar(identifier: .gregorian)
-        let first = calendar.date(from: DateComponents(year: 2026, month: 12, day: 13)) ?? .distantPast
         return (0..<13).map { index in
             Night(
-                date: calendar.date(byAdding: .day, value: index, to: first) ?? first,
+                day: NightDay(year: 2026, month: 12, day: 13 + index),
                 marks: rows.compactMap { id, kind, nights in
                     guard nights.map({ $0 == "1" })[index],
                           let spot = Room.sample.spots.first(where: { $0.id == id })
@@ -55,3 +54,4 @@ extension [Night] {
         }
     }()
 }
+#endif

@@ -10,6 +10,10 @@ extension Color {
     /// 地の上の面。
     static let card = adaptive(light: (1, 1, 1), dark: (0.059, 0.247, 0.271))
     static let ink = adaptive(light: (0.078, 0.161, 0.169), dark: (0.918, 0.973, 0.961))
+    /// 記録するボタンの地。文字は白。
+    static let action = Color(red: 0.055, green: 0.380, blue: 0.408)
+    /// 選んでいるもののふちと、文字だけのボタン。
+    static let controlAccent = adaptive(light: (0.055, 0.380, 0.408), dark: (0.616, 0.890, 0.875))
     /// 物が残らなかった晩。
     static let clearNight = adaptive(light: (0.827, 0.890, 0.882), dark: (0.169, 0.392, 0.416))
 

@@ -25,7 +25,7 @@ struct NightOverlay: Equatable, Sendable {
     let piles: [Pile]
 
     init(room: Room, nights: [Night]) {
-        let recent = nights.sorted { $0.date < $1.date }.suffix(Self.window)
+        let recent = nights.sorted { $0.day < $1.day }.suffix(Self.window)
         let kindsByNight = recent.map { night in
             Dictionary(grouping: night.marks) { room.nearestSpot(to: $0.point)?.id }
                 .mapValues { $0.map(\.kind) }
